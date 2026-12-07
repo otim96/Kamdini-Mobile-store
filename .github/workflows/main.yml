@@ -1,4 +1,4 @@
-name: Build Kamdini Mobile Store APK
+name: Kamdini Mobile Store APK
 
 on:
   workflow_dispatch:
@@ -19,19 +19,19 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v8
 
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v8
 
       - name: Build APK
         run: gradle assembleDebug
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v8
         with:
           name: Kamdini-Mobile-Store-APK
           path: app/build/outputs/apk/debug/app-debug.apk
