@@ -1,6 +1,4 @@
-
-name: Build Kamdini Mobile Store APK
-
+name: Build Kamdini Mobile Store A
 on:
   workflow_dispatch:
   push:
