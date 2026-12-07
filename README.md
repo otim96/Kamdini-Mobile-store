@@ -11,16 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkoutjava4
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-javav4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-androidv4
 
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -32,7 +32,7 @@ jobs:
         run: gradle assembleDebug
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifactv4
         with:
           name: Kamdini-Mobile-Store-APK
           path: app/build/outputs/apk/debug/app-debug.apk
